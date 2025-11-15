@@ -1,0 +1,5 @@
+A1. A binary tree is a tree data structure where each node has at most two children (left and right).
+A2. A BST is a binary tree where the left child contains smaller values and the right child contains greater values than the parent node.
+A3. Tree traversal is visiting all the nodes of a tree. Types: Inorder (LNR), Preorder (NLR), Postorder (LRN), Level-order.
+A4. A graph is a collection of nodes (vertices) connected by edges. It can be directed/undirected and weighted/unweighted.
+A5. Depth First Search (DFS) and Breadth First Search (BFS).

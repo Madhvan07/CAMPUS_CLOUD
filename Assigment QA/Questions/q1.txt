@@ -1,0 +1,44 @@
+Q1. Insertion in a Circular Linked List
+
+Write a program to implement a circular linked list with the following operations:
+
+Insert a node at the beginning.
+
+Insert a node at the end.
+
+Insert a node after a given node.
+Finally, display the circular linked list.
+
+Example:
+Input: Insert 10 at beginning, Insert 20 at end, Insert 30 at end, Insert 15 after 10
+Output: 10 → 15 → 20 → 30 → (back to 10)
+
+
+
+Q2. Deletion in a Circular Linked List
+
+Write a program to delete nodes from a circular linked list. Your program should support:
+
+Delete from the beginning.
+
+Delete from the end.
+
+Delete a node with a specific key value.
+Finally, display the list after each deletion.
+
+Example:
+Input: Insert 10, 20, 30, 40 → Delete first → Delete 30
+Output: 20 → 40 → (back to 20)
+
+
+
+Q3. Josephus Problem using Circular Linked List
+
+The Josephus Problem is a famous theoretical problem.
+There are n people standing in a circle. Every k-th person is eliminated in a clockwise manner until only one survives.
+Write a program to solve the Josephus Problem using a circular linked list.
+
+Example:
+Input: n = 7, k = 3
+Elimination order: 3 → 6 → 2 → 7 → 5 → 1
+Output: Survivor = 4

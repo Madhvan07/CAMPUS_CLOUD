@@ -1,0 +1,242 @@
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class CircularLinkedList {
+    Node head = null;
+
+    // Insert at beginning
+    void insertAtBeginning(int data) {
+        Node newNode = new Node(data);
+        if (head == null) {
+            head = newNode;
+            newNode.next = head;
+        } else {
+            Node temp = head;
+            while (temp.next != head) {
+                temp = temp.next;
+            }
+            newNode.next = head;
+            temp.next = newNode;
+            head = newNode;
+        }
+    }
+
+    // Insert at end
+    void insertAtEnd(int data) {
+        Node newNode = new Node(data);
+        if (head == null) {
+            head = newNode;
+            newNode.next = head;
+            return;
+        }
+        Node temp = head;
+        while (temp.next != head) {
+            temp = temp.next;
+        }
+        temp.next = newNode;
+        newNode.next = head;
+    }
+
+    // Insert after a given node value
+    void insertAfter(int key, int data) {
+        if (head == null) return;
+        Node temp = head;
+        do {
+            if (temp.data == key) {
+                Node newNode = new Node(data);
+                newNode.next = temp.next;
+                temp.next = newNode;
+                return;
+            }
+            temp = temp.next;
+        } while (temp != head);
+    }
+
+    // Display circular linked list
+    void display() {
+        if (head == null) return;
+        Node temp = head;
+        do {
+            System.out.print(temp.data + " → ");
+            temp = temp.next;
+        } while (temp != head);
+        System.out.println("(back to " + head.data + ")");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        CircularLinkedList cll = new CircularLinkedList();
+        cll.insertAtBeginning(10);
+        cll.insertAtEnd(20);
+        cll.insertAtEnd(30);
+        cll.insertAfter(10, 15);
+        cll.display();
+    }
+}
+
+
+
+class CircularLinkedListDeletion {
+    Node head = null;
+
+    // Insert at end (for setup)
+    void insertAtEnd(int data) {
+        Node newNode = new Node(data);
+        if (head == null) {
+            head = newNode;
+            newNode.next = head;
+            return;
+        }
+        Node temp = head;
+        while (temp.next != head) {
+            temp = temp.next;
+        }
+        temp.next = newNode;
+        newNode.next = head;
+    }
+
+    // Delete from beginning
+    void deleteFromBeginning() {
+        if (head == null) return;
+        Node temp = head;
+        while (temp.next != head) {
+            temp = temp.next;
+        }
+        if (head == head.next) {
+            head = null;
+        } else {
+            temp.next = head.next;
+            head = head.next;
+        }
+    }
+
+    // Delete from end
+    void deleteFromEnd() {
+        if (head == null) return;
+        Node temp = head, prev = null;
+        while (temp.next != head) {
+            prev = temp;
+            temp = temp.next;
+        }
+        if (prev == null) {
+            head = null; // only one node
+        } else {
+            prev.next = head;
+        }
+    }
+
+    // Delete a specific node
+    void deleteNode(int key) {
+        if (head == null) return;
+        Node curr = head, prev = null;
+        do {
+            if (curr.data == key) {
+                if (curr == head) {
+                    deleteFromBeginning();
+                } else {
+                    prev.next = curr.next;
+                }
+                return;
+            }
+            prev = curr;
+            curr = curr.next;
+        } while (curr != head);
+    }
+
+    void display() {
+        if (head == null) {
+            System.out.println("List is empty");
+            return;
+        }
+        Node temp = head;
+        do {
+            System.out.print(temp.data + " → ");
+            temp = temp.next;
+        } while (temp != head);
+        System.out.println("(back to " + head.data + ")");
+    }
+}
+
+public class Main2 {
+    public static void main(String[] args) {
+        CircularLinkedListDeletion cll = new CircularLinkedListDeletion();
+        cll.insertAtEnd(10);
+        cll.insertAtEnd(20);
+        cll.insertAtEnd(30);
+        cll.insertAtEnd(40);
+        cll.display();
+
+        cll.deleteFromBeginning();
+        cll.display();
+
+        cll.deleteNode(30);
+        cll.display();
+
+        cll.deleteFromEnd();
+        cll.display();
+    }
+}
+
+
+
+
+
+class JosephusCLL {
+    Node head = null;
+
+    // Create circular linked list of n people
+    void createCircle(int n) {
+        for (int i = 1; i <= n; i++) {
+            insertAtEnd(i);
+        }
+    }
+
+    // Insert at end
+    void insertAtEnd(int data) {
+        Node newNode = new Node(data);
+        if (head == null) {
+            head = newNode;
+            newNode.next = head;
+            return;
+        }
+        Node temp = head;
+        while (temp.next != head) {
+            temp = temp.next;
+        }
+        temp.next = newNode;
+        newNode.next = head;
+    }
+
+    // Solve Josephus Problem
+    int getSurvivor(int k) {
+        Node ptr = head, prev = null;
+        while (ptr.next != ptr) {
+            for (int count = 1; count < k; count++) {
+                prev = ptr;
+                ptr = ptr.next;
+            }
+            System.out.println("Eliminated: " + ptr.data);
+            prev.next = ptr.next;
+            ptr = prev.next;
+        }
+        return ptr.data;
+    }
+}
+
+public class Main3 {
+    public static void main(String[] args) {
+        int n = 7, k = 3;
+        JosephusCLL cll = new JosephusCLL();
+        cll.createCircle(n);
+        int survivor = cll.getSurvivor(k);
+        System.out.println("Survivor = " + survivor);
+    }
+}

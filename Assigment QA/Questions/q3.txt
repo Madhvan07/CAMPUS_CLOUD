@@ -1,0 +1,5 @@
+Q1. What is a stack?
+Q2. What are stack operations?
+Q3. What is a queue?
+Q4. What are types of queues?
+Q5. Differentiate stack and queue.

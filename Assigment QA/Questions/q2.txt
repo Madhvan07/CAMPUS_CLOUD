@@ -1,0 +1,5 @@
+Q1. What is an array in data structures?
+Q2. What are the advantages of arrays?
+Q3. What is a linked list?
+Q4. Compare arrays and linked lists.
+Q5. What is a circular linked list?

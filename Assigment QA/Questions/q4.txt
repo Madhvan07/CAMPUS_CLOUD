@@ -1,0 +1,5 @@
+Q1. What is a binary tree?
+Q2. What are binary search trees (BST)?
+Q3. What is tree traversal?
+Q4. What is a graph in data structures?
+Q5. What are graph traversal techniques?

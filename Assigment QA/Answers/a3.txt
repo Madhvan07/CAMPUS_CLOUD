@@ -1,0 +1,5 @@
+A1. A stack is a linear data structure that follows LIFO (Last In First Out) order. Example: Undo in text editors.
+A2. Push (insert), Pop (delete), Peek/Top (view top element), and IsEmpty.
+A3. A queue is a linear data structure that follows FIFO (First In First Out) order. Example: Printer queue.
+A4. Simple Queue, Circular Queue, Double-Ended Queue (Deque), Priority Queue.
+A5. Stack → LIFO, insertion and deletion at one end. Queue → FIFO, insertion at rear and deletion at front.

@@ -1,0 +1,5 @@
+A1. An array is a collection of elements stored at contiguous memory locations. Elements are accessed using an index.
+A2. Easy random access, simple traversal, and efficient memory usage for fixed size data.
+A3. A linked list is a linear data structure where elements (nodes) are connected using pointers. Each node has data and a reference to the next node.
+A4. Arrays have fixed size, allow direct access but costly insertions/deletions. Linked lists have dynamic size, allow fast insertions/deletions but slower access.
+A5. In a circular linked list, the last node points to the first node, making the list circular in nature.
